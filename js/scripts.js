@@ -1,94 +1,190 @@
-/* ---------- 1. BARRA DE PROGRESSO DE LEITURA ---------- */
-const barra = document.getElementById('progress-bar');
-window.addEventListener('scroll', () => {
-    const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
-    const progresso = (window.scrollY / alturaTotal) * 100;
-    barra.style.width = progresso + '%';
-});
+(() => {
+  "use strict";
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- 2. CABEÇALHO COMPACTO AO ROLAR ---------- */
-const cabecalho = document.getElementById('cabecalho');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 80) {
-        cabecalho.classList.add('compacta');
-    } else {
-        cabecalho.classList.remove('compacta');
+  const header = $(".site-header");
+  const menuToggle = $("#menu-toggle");
+  const navigation = $("#primary-nav");
+  const progress = $("#reading-progress");
+  let scrollFrame = false;
+
+  const updateScrollState = () => {
+    if (scrollFrame) return;
+    scrollFrame = true;
+    window.requestAnimationFrame(() => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      if (progress) progress.style.width = percentage + "%";
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 32);
+      scrollFrame = false;
+    });
+  };
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  updateScrollState();
+
+  const closeMenu = () => {
+    if (!menuToggle || !navigation) return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menu de navegação");
+    navigation.classList.remove("is-open");
+  };
+
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+      const willOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(willOpen));
+      menuToggle.setAttribute("aria-label", willOpen ? "Fechar menu de navegação" : "Abrir menu de navegação");
+      navigation.classList.toggle("is-open", willOpen);
+    });
+    $$("a", navigation).forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+    document.addEventListener("click", (event) => {
+      if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+    });
+  }
+
+  const navLinks = $$(".primary-nav a");
+  const sections = navLinks.map((link) => $(link.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const active = link.getAttribute("href") === "#" + entry.target.id;
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+          link.classList.toggle("is-current", active);
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  const counters = $$("[data-count]");
+  const animateCounter = (element) => {
+    if (element.dataset.animated === "true") return;
+    element.dataset.animated = "true";
+    const target = Number(element.dataset.count);
+    if (!Number.isFinite(target) || reducedMotion) {
+      element.textContent = target.toLocaleString("pt-BR");
+      return;
     }
-});
+    const duration = 1100;
+    const start = performance.now();
+    const tick = (now) => {
+      const progressValue = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progressValue, 3);
+      element.textContent = Math.round(target * eased).toLocaleString("pt-BR");
+      if (progressValue < 1) window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window && counters.length) {
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach((counter) => counterObserver.observe(counter));
+  } else {
+    counters.forEach(animateCounter);
+  }
 
-/* ---------- 3. MENU MOBILE ---------- */
-const menuToggle = document.getElementById('menu-toggle');
-const navPrincipal = document.getElementById('nav-principal');
-menuToggle.addEventListener('click', () => {
-    navPrincipal.classList.toggle('aberto');
-});
-// Fechar menu ao clicar em um link
-document.querySelectorAll('#nav-principal a').forEach(link => {
-    link.addEventListener('click', () => {
-        navPrincipal.classList.remove('aberto');
+  const dossierDialog = $("#dossier-dialog");
+  const dossierImage = $("#dossier-image");
+  const dossierTitle = $("#dossier-title");
+  const dossierRole = $("#dossier-role");
+  const dossierHouse = $("#dossier-house");
+  const dossierDescription = $("#dossier-description");
+
+  $$("[data-dossier]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (!dossierDialog || typeof dossierDialog.showModal !== "function") return;
+      dossierTitle.textContent = trigger.dataset.name || "Registro imperial";
+      dossierRole.textContent = trigger.dataset.role || "";
+      dossierHouse.textContent = trigger.dataset.house || "";
+      dossierDescription.textContent = trigger.dataset.description || "";
+      dossierImage.src = trigger.dataset.image || "";
+      dossierImage.alt = "Retrato de " + (trigger.dataset.name || "personagem");
+      dossierDialog.showModal();
     });
-});
+  });
 
-/* ---------- 4. REVELAÇÃO AO ROLAR (Intersection Observer) ---------- */
-const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach(entrada => {
-        if (entrada.isIntersecting) {
-            entrada.target.classList.add('visivel');
-            // Opcional: parar de observar após revelar
-            observador.unobserve(entrada.target);
-        }
+  const lightboxDialog = $("#lightbox-dialog");
+  [dossierDialog, lightboxDialog].filter(Boolean).forEach((dialog) => {
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  });
+
+  const atlasTitle = $("#atlas-title");
+  const atlasDescription = $("#atlas-description");
+  $$("[data-atlas]").forEach((point) => {
+    point.addEventListener("click", () => {
+      if (!atlasDescription || !atlasTitle) return;
+      atlasDescription.textContent = point.dataset.atlas;
+      atlasTitle.innerHTML = "Registro<br><em>de campo.</em>";
+      $$(".map-point").forEach((item) => item.removeAttribute("aria-current"));
+      point.setAttribute("aria-current", "location");
     });
-}, { threshold: 0.12 });
+  });
 
-document.querySelectorAll('.revelar').forEach(el => observador.observe(el));
+  const searchInput = $("#codex-search");
+  const entries = $$(".codex-entry");
+  const countLabel = $("#codex-count");
+  const emptyState = $("#codex-empty");
+  const filterButtons = $$(".filter-button");
+  let activeFilter = "all";
 
-/* ---------- 5. CONTADORES ANIMADOS ---------- */
-let contadoresIniciados = false;
-const secaoNumeros = document.getElementById('numeros');
-
-function animarContadores() {
-    if (contadoresIniciados) return;
-    contadoresIniciados = true;
-    const numeros = document.querySelectorAll('.contador-item .numero');
-    numeros.forEach(numero => {
-        const alvo = parseInt(numero.getAttribute('data-alvo'), 10);
-        const duracao = 1800; // ms
-        const inicio = performance.now();
-
-        function atualizar(agora) {
-            const progresso = Math.min((agora - inicio) / duracao, 1);
-            // easing outQuad
-            const eased = 1 - (1 - progresso) * (1 - progresso);
-            const valorAtual = Math.floor(eased * alvo);
-            numero.textContent = valorAtual.toLocaleString('pt-BR');
-            if (progresso < 1) {
-                requestAnimationFrame(atualizar);
-            } else {
-                numero.textContent = alvo.toLocaleString('pt-BR');
-            }
-        }
-        requestAnimationFrame(atualizar);
+  const filterCodex = () => {
+    const query = (searchInput ? searchInput.value : "").trim().toLocaleLowerCase("pt-BR");
+    let visible = 0;
+    entries.forEach((entry) => {
+      const categoryMatches = activeFilter === "all" || entry.dataset.category === activeFilter;
+      const searchable = (entry.dataset.search + " " + entry.textContent).toLocaleLowerCase("pt-BR");
+      const show = categoryMatches && (!query || searchable.includes(query));
+      entry.hidden = !show;
+      if (show) visible += 1;
     });
-}
+    if (countLabel) countLabel.textContent = visible + (visible === 1 ? " registro encontrado" : " registros encontrados");
+    if (emptyState) emptyState.hidden = visible !== 0;
+  };
 
-const observadorContadores = new IntersectionObserver((entradas) => {
-    entradas.forEach(entrada => {
-        if (entrada.isIntersecting) {
-            animarContadores();
-            observadorContadores.disconnect();
-        }
+  if (searchInput) searchInput.addEventListener("input", filterCodex);
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter || "all";
+      filterButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      filterCodex();
     });
-}, { threshold: 0.3 });
+  });
+  filterCodex();
 
-if (secaoNumeros) observadorContadores.observe(secaoNumeros);
-
-/* ---------- 6. EFEITO DE DIGITAÇÃO NO HERO (opcional) ---------- */
-// Pequeno efeito de parallax no fundo do hero ao mover o mouse
-const hero = document.querySelector('.hero');
-if (hero && window.matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 10;
-        const y = (e.clientY / window.innerHeight - 0.5) * 10;
-        hero.style.backgroundPosition = `calc(50% + ${x}px) calc(50% + ${y}px)`;
+  const lightboxImage = $("#lightbox-image");
+  const lightboxCaption = $("#lightbox-caption");
+  $$("[data-lightbox]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (!lightboxDialog || typeof lightboxDialog.showModal !== "function") return;
+      const source = trigger.dataset.src;
+      const description = trigger.dataset.alt || "Imagem da galeria";
+      if (!source) return;
+      lightboxImage.src = source;
+      lightboxImage.alt = description;
+      lightboxCaption.textContent = description;
+      lightboxDialog.showModal();
     });
-}
+  });
+
+  $$('a[target="_blank"]').forEach((link) => {
+    const rel = new Set((link.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+    rel.add("noopener");
+    rel.add("noreferrer");
+    link.setAttribute("rel", Array.from(rel).join(" "));
+  });
+})();
