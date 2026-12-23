@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUNA | A Saga do Deserto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BARRA DE PROGRESSO (JS) -->
+    <div id="progress-bar"></div>
+
+    <!-- ========== CABEÇALHO ========== -->
+    <header id="cabecalho">
+        <div class="logo">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                    d="M8 40c0-10 6-16 14-16s14 6 14 16-6 16-14 16S8 50 8 40zm16 0c0-4-2-7-5-7s-5 3-5 7 2 7 5 7 5-3 5-7z"
+                    fill="currentColor" />
+                <path
+                    d="M36 36c0-6 4-10 9-10s9 4 9 10-4 10-9 10-9-4-9-10zm9 0c0-2.5-1.2-4-3-4s-3 1.5-3 4 1.2 4 3 4 3-1.5 3-4z"
+                    fill="currentColor" opacity="0.7" />
+                <circle cx="18" cy="34" r="2" fill="var(--preto-areia)" />
+            </svg>
+            DUNA
+        </div>
+        <nav id="nav-principal">
+            <ul>
+                <li><a href="#historia">História</a></li>
+                <li><a href="#personagens">Personagens</a></li>
+                <li><a href="#casas">Casas</a></li>
+                <li><a href="#duna3">Duna 3</a></li>
+                <li><a href="#linha-tempo">Linha do Tempo</a></li>
+                <li><a href="#curiosidades">Curiosidades</a></li>
+                <li><a href="#glossario">Glossário</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-selo">A Saga do Deserto · Desde 1965</span>
+            <h1>DUNA<span>.</span></h1>
+            <p>Em Arrakis, o planeta mais perigoso do universo, o poder da especiaria vale mais que vidas. A jornada de
+                Paul Atreides transformou a ficção científica para sempre.</p>
+            <div class="hero-botoes">
+                <a href="#historia" class="btn btn-primario">Explorar a Saga</a>
+                <a href="#personagens" class="btn btn-secundario">Conhecer Personagens</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HISTÓRIA ========== -->
+    <section id="historia" class="revelar">
+        <div class="secao-titulo">
+            <h2>Uma Saga Eterna</h2>
+            <div class="linha"></div>
+            <p>De um romance revolucionário a um dos maiores épicos visuais do cinema.</p>
+        </div>
+
+        <div class="historia-grid">
+            <div class="historia-texto">
+                <p><strong>Duna</strong> nasceu em 1965, quando <strong>Frank Herbert</strong> publicou aquele que se
+                    tornaria o romance de ficção científica mais vendido da história, vencedor dos prêmios Nebula e
+                    Hugo.</p>
+                <p>A obra criou um universo complexo que entrelaça política, religião, ecologia e destino humano,
+                    centrado no planeta desértico <strong>Arrakis</strong> e na substância mais valiosa do cosmos: a
+                    <strong>especiaria</strong>.</p>
+                <p>A franquia expandiu-se para filmes, séries, jogos e uma vasta biblioteca literária. A adaptação de
+                    <strong>Denis Villeneuve</strong>, iniciada em 2021, trouxe uma nova geração de fãs e consolidou a
+                    visão definitiva do deserto na tela grande.</p>
+            </div>
+            <div class="historia-imagem">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg"
+                    alt="Pôster oficial de Duna: Parte 2" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTADORES (JS) ========== -->
+    <section id="numeros" style="background: rgba(27, 59, 90, 0.08);">
+        <div class="secao-titulo">
+            <h2>Duna em Números</h2>
+            <div class="linha"></div>
+        </div>
+        <div class="contadores">
+            <div class="contador-item">
+                <span class="numero" data-alvo="1965">0</span>
+                <span class="rotulo">Ano de Lançamento</span>
+            </div>
+            <div class="contador-item">
+                <span class="numero" data-alvo="2">0</span>
+                <span class="rotulo">Oscars Conquistados</span>
+            </div>
+            <div class="contador-item">
+                <span class="numero" data-alvo="6">0</span>
+                <span class="rotulo">Grandes Casas & Facções</span>
+            </div>
+            <div class="contador-item">
+                <span class="numero" data-alvo="50000000">0</span>
+                <span class="rotulo">Exemplares Vendidos (aprox.)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PERSONAGENS (NOVO) ========== -->
+    <section id="personagens" class="revelar">
+        <div class="secao-titulo">
+            <h2>Personagens Principais</h2>
+            <div class="linha"></div>
+            <p>Os rostos que conduzem a saga através do deserto.</p>
+        </div>
+
+        <div class="personagens-grid">
+            <div class="card-personagem">
+                <div class="avatar-personagem">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 12c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z" />
+                    </svg>
+                </div>
+                <h3>Paul Atreides</h3>
+                <span class="ator">Timothée Chalamet</span>
+                <p>Herdeiro da Casa Atreides que se torna o messias Muad'Dib e imperador do universo conhecido.</p>
+            </div>
+
+            <div class="card-personagem">
+                <div class="avatar-personagem">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 12c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z" />
+                    </svg>
+                </div>
+                <h3>Lady Jessica</h3>
+                <span class="ator">Rebecca Ferguson</span>
+                <p>Membro das Bene Gesserit e mãe de Paul. Desobedeceu a irmandade ao dar à luz um filho em vez de uma
+                    filha.</p>
+            </div>
+
+            <div class="card-personagem">
+                <div class="avatar-personagem">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 12c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z" />
+                    </svg>
+                </div>
+                <h3>Chani</h3>
+                <span class="ator">Zendaya</span>
+                <p>Guerreira Fremen e interesse amoroso de Paul. Rejeita a ideia de que seu povo precise de um messias.
+                </p>
+            </div>
+
+            <div class="card-personagem">
+                <div class="avatar-personagem">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 12c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z" />
+                    </svg>
+                </div>
+                <h3>Stilgar</h3>
+                <span class="ator">Javier Bardem</span>
+                <p>Líder dos Fremen e devoto seguidor de Paul, a quem enxerga como o Lisan al-Gaib profetizado.</p>
+            </div>
+
+            <div class="card-personagem">
+                <div class="avatar-personagem">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 12c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z" />
+                    </svg>
+                </div>
+                <h3>Barão Harkonnen</h3>
+                <span class="ator">Stellan Skarsgård</span>
+                <p>Vilão brutal da Casa Harkonnen. Planeja usurpar o trono imperial e destruir os Atreides.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CASAS & FACÇÕES (NOVO) ========== -->
+    <section id="casas" style="background: rgba(27, 59, 90, 0.08);" class="revelar">
+        <div class="secao-titulo">
+            <h2>Casas & Facções</h2>
+            <div class="linha"></div>
+            <p>As forças políticas que disputam o controle do Império.</p>
+        </div>
+
+        <div class="casas-grid">
+            <div class="card-casa">
+                <h3>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 6v10l-8 4-8-4V8z" />
+                    </svg>
+                    Casa Atreides
+                </h3>
+                <p>Originários de Caladan. Liderados por Paul Atreides, tornaram-se uma das casas mais respeitadas do
+                    Império, despertando a ira do Imperador.</p>
+            </div>
+
+            <div class="card-casa">
+                <h3>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 6v10l-8 4-8-4V8z" />
+                    </svg>
+                    Casa Harkonnen
+                </h3>
+                <p>Rivais ancestrais dos Atreides, vêm de Giedi Prime. Sua brutalidade e ambição estabeleceram uma
+                    governança baseada no medo.</p>
+            </div>
+
+            <div class="card-casa">
+                <h3>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 6v10l-8 4-8-4V8z" />
+                    </svg>
+                    Casa Corrino
+                </h3>
+                <p>Governantes do Império. Seu planeta natal é Salusa Secundus, lar dos Sardaukar, a temida força
+                    militar imperial.</p>
+            </div>
+
+            <div class="card-casa">
+                <h3>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 6v10l-8 4-8-4V8z" />
+                    </svg>
+                    Bene Gesserit
+                </h3>
+                <p>Irmandade de mulheres com habilidades físicas e mentais extraordinárias, dedicada a moldar o destino
+                    da humanidade.</p>
+            </div>
+
+            <div class="card-casa">
+                <h3>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 6v10l-8 4-8-4V8z" />
+                    </svg>
+                    Fremen
+                </h3>
+                <p>Tribo nativa de Arrakis. Conhecem cada perigo do deserto e veneram os vermes da areia como
+                    Shai-Hulud.</p>
+            </div>
+
+            <div class="card-casa">
+                <h3>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 6v10l-8 4-8-4V8z" />
+                    </svg>
+                    Guilda Espacial
+                </h3>
+                <p>Monopólio do transporte interestelar. Seus navegadores dependem da especiaria para enxergar o caminho
+                    entre as estrelas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DUNA 3 (NOVO) ========== -->
+    <section id="duna3" class="revelar">
+        <div class="secao-titulo">
+            <h2>Duna: Parte Três</h2>
+            <div class="linha"></div>
+            <p>O capítulo final da trilogia de Denis Villeneuve.</p>
+        </div>
+
+        <div class="duna3-bloco">
+            <div class="duna3-info">
+                <div class="data-estreia">18 de Dezembro de 2026</div>
+                <p>Ambientado quase duas décadas após os eventos de <em>Duna: Parte 2</em>, Paul Atreides agora governa
+                    como Imperador e enfrenta as consequências de seu reinado. Uma conspiração para derrubá-lo começa a
+                    tomar forma, com Chani no centro do mistério.</p>
+                <p>O filme é inspirado no segundo romance da série, <strong>Duna Messias</strong> (1969), e mergulha no
+                    território do thriller político.</p>
+                <ul>
+                    <li>Timothée Chalamet</li>
+                    <li>Zendaya</li>
+                    <li>Robert Pattinson</li>
+                    <li>Anya Taylor-Joy</li>
+                    <li>Florence Pugh</li>
+                    <li>Javier Bardem</li>
+                    <li>Rebecca Ferguson</li>
+                </ul>
+            </div>
+            <div class="historia-imagem">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg"
+                    alt="Duna: Parte Três — pôster conceitual" loading="lazy" style="opacity:0.85;">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LINHA DO TEMPO ========== -->
+    <section id="linha-tempo" style="background: rgba(27, 59, 90, 0.08);" class="revelar">
+        <div class="secao-titulo">
+            <h2>Linha do Tempo do Universo</h2>
+            <div class="linha"></div>
+            <p>Mais de 15.000 anos de história, da guerra contra as máquinas ao reinado de Paul Atreides.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-data">201 – 108 BG</div>
+                <h3>Jihad Butleriana</h3>
+                <p>A humanidade derrota as máquinas pensantes e proíbe a inteligência artificial. Nascem os Mentats, as
+                    Bene Gesserit e a Guilda Espacial.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-data">0 AG</div>
+                <h3>Fundação da Guilda Espacial</h3>
+                <p>Estabelece-se o monopólio do transporte interestelar e um novo calendário: Anos Após a Guilda (AG).
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-data">10.191 AG</div>
+                <h3>A Casa Atreides assume Arrakis</h3>
+                <p>O Duque Leto Atreides recebe a administração do planeta desértico, mas é traído pelo Imperador e
+                    pelos Harkonnen.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-data">10.193 AG</div>
+                <h3>A Ascensão de Paul Atreides</h3>
+                <p>Paul vinga a morte do pai, une-se aos Fremen e torna-se Imperador, iniciando uma jihad que mudará o
+                    universo.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-data">~10.210 AG</div>
+                <h3>O Deus Imperador</h3>
+                <p>Leto II, filho de Paul, inicia sua metamorfose e governa por milênios, transformando a humanidade
+                    para sempre.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-data">~13.700 AG</div>
+                <h3>A Morte de Leto II e a Dispersão</h3>
+                <p>Após 3.500 anos de reinado, Leto II morre. A humanidade espalha-se pelo universo na Dispersão.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-data">~15.200 AG</div>
+                <h3>O Retorno das Máquinas</h3>
+                <p>Os descendentes da Dispersão retornam, e as máquinas pensantes reaparecem, abrindo novos capítulos na
+                    saga.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CURIOSIDADES ========== -->
+    <section id="curiosidades" class="revelar">
+        <div class="secao-titulo">
+            <h2>Curiosidades dos Bastidores</h2>
+            <div class="linha"></div>
+            <p>Fatos que mostram o quão extremo foi levar Arrakis para as telas.</p>
+        </div>
+
+        <div class="curiosidades-grid">
+            <div class="card-curiosidade">
+                <div class="card-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                </div>
+                <h3>50 graus e câmeras derretendo</h3>
+                <p>As filmagens na Jordânia e nos Emirados Árabes ocorreram sob temperaturas próximas aos 50°C. Rebecca
+                    Ferguson revelou que só era possível filmar entre 5h30 e 7h, pois "as câmeras podiam literalmente
+                    derreter".</p>
+            </div>
+
+            <div class="card-curiosidade">
+                <div class="card-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M2 16c2-3 5-3 7 0s5 3 7 0 5-3 7 0" />
+                        <path d="M2 10c2-3 5-3 7 0s5 3 7 0 5-3 7 0" />
+                    </svg>
+                </div>
+                <h3>Hans Zimmer no deserto</h3>
+                <p>O compositor passou uma semana no deserto antes de criar a trilha sonora, desenvolvendo novos
+                    instrumentos e texturas sonoras para capturar a grandiosidade de Arrakis.</p>
+            </div>
+
+            <div class="card-curiosidade">
+                <div class="card-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 3a9 9 0 0 0 0 18 9 9 0 0 1 0-18z" fill="currentColor" opacity="0.3" />
+                    </svg>
+                </div>
+                <h3>Mudança visual em Duna 3</h3>
+                <p>O terceiro filme apresenta uma paleta menos alaranjada: com a terraformação de Arrakis, surgem tons
+                    de azul profundo e verde, refletindo a evolução ecológica do planeta.</p>
+            </div>
+
+            <div class="card-curiosidade">
+                <div class="card-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path
+                            d="M4 12c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5zm10 0c0-2 1-3.5 3-3.5s3 1.5 3 3.5-1 3.5-3 3.5-3-1.5-3-3.5z" />
+                    </svg>
+                </div>
+                <h3>A "Unidade Verme"</h3>
+                <p>Uma das cenas mais emocionantes de Duna: Parte 2 levou três meses para ser filmada, com uma equipe
+                    dedicada chamada de "Unidade Verme" (Worm Unit).</p>
+            </div>
+
+            <div class="card-curiosidade">
+                <div class="card-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 6h16v12H4z" />
+                        <path d="M4 6c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2" />
+                        <path d="M8 10h8M8 14h5" />
+                    </svg>
+                </div>
+                <h3>O maior filme que nunca existiu</h3>
+                <p>Nos anos 1970, Alejandro Jodorowsky planejou uma adaptação de Duna com storyboard de 3.000 páginas e
+                    um elenco que incluía Mick Jagger e Salvador Dalí. O projeto nunca foi filmado, mas influenciou
+                    gerações.</p>
+            </div>
+
+            <div class="card-curiosidade">
+                <div class="card-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4-6.3-4.6-6.3 4.6L7.9 13.6 2 9.2h7.6z" />
+                    </svg>
+                </div>
+                <h3>Ecologia real por trás de Arrakis</h3>
+                <p>Frank Herbert inspirou-se em projetos reais do Departamento de Agricultura dos EUA para estabilizar
+                    dunas no Oregon, transformando essa preocupação ecológica no coração da saga.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GLOSSÁRIO (NOVO) ========== -->
+    <section id="glossario" style="background: rgba(27, 59, 90, 0.08);" class="revelar">
+        <div class="secao-titulo">
+            <h2>Glossário de Arrakis</h2>
+            <div class="linha"></div>
+            <p>Os termos essenciais criados por Frank Herbert para dar vida ao universo.</p>
+        </div>
+
+        <div class="glossario-grid">
+            <div class="termo">
+                <h4>Arrakis</h4>
+                <p>O planeta desértico conhecido como Duna, único produtor da especiaria no universo.</p>
+            </div>
+            <div class="termo">
+                <h4>Mélange</h4>
+                <p>A "especiaria das especiarias". Essencial para as viagens espaciais, prolonga a vida e amplia a
+                    consciência.</p>
+            </div>
+            <div class="termo">
+                <h4>Shai-Hulud</h4>
+                <p>Nome fremen para os vermes da areia, criaturas gigantes responsáveis pela criação da especiaria.</p>
+            </div>
+            <div class="termo">
+                <h4>Mentat</h4>
+                <p>"Computadores humanos". Treinados para realizar feitos supremos de lógica e análise.</p>
+            </div>
+            <div class="termo">
+                <h4>Kwisatz Haderach</h4>
+                <p>O ser supremo profetizado pelas Bene Gesserit, capaz de acessar memórias de todos os antepassados.
+                </p>
+            </div>
+            <div class="termo">
+                <h4>Muad'Dib</h4>
+                <p>Nome adotado por Paul Atreides entre os Fremen, referência ao rato do deserto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALERIA ========== -->
+    <section id="galeria" class="revelar">
+        <div class="secao-titulo">
+            <h2>Galeria Visual</h2>
+            <div class="linha"></div>
+            <p>Pôsteres e imagens que definem a estética de Duna.</p>
+        </div>
+
+        <div class="galeria-grid">
+            <div class="galeria-item">
+                <img src="https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg"
+                    alt="Pôster de Duna (2021)" loading="lazy">
+                <div class="legenda">Duna (2021) — A adaptação de Denis Villeneuve</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg"
+                    alt="Pôster de Duna: Parte 2" loading="lazy">
+                <div class="legenda">Duna: Parte 2 (2024) — A vingança de Paul</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Dune_1984_poster.jpg/800px-Dune_1984_poster.jpg"
+                    alt="Pôster de Duna (1984)" loading="lazy"
+                    onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:var(--texto-suave);font-size:0.9rem;text-align:center;padding:1rem;\'>Duna (1984)<br>de David Lynch</div>'">
+                <div class="legenda">Duna (1984) — A visão de David Lynch</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer>
+        <div class="footer-logo">DUNA</div>
+        <p>Site promocional não oficial criado por fãs. Duna é uma franquia de Frank Herbert. Todos os direitos
+            reservados aos detentores.</p>
+        <div class="footer-links">
+            <a href="#historia">História</a>
+            <a href="#personagens">Personagens</a>
+            <a href="#casas">Casas</a>
+            <a href="#duna3">Duna 3</a>
+            <a href="#linha-tempo">Linha do Tempo</a>
+            <a href="#curiosidades">Curiosidades</a>
+            <a href="#glossario">Glossário</a>
+            <a href="#galeria">Galeria</a>
+        </div>
+        <p>O deserto chama. A especiaria flui.</p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>
