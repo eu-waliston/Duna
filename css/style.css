@@ -789,6 +789,172 @@ footer p {
     transform: translateY(0);
 }
 
+/* ========== ORDEM CRONOLÓGICA (NOVA SEÇÃO) ========== */
+.cronologia-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    padding: 1rem 1.4rem;
+    background: rgba(201, 162, 39, 0.08);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    font-weight: 300;
+}
+
+.cronologia-aviso svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    stroke: var(--especiaria);
+    margin-top: 2px;
+}
+
+.cronologia-aviso strong {
+    color: var(--areia-clara);
+}
+
+.tabela-cronologia-wrapper {
+    max-width: 1150px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--borda);
+    background: rgba(11, 15, 20, 0.55);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+.tabela-cronologia {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 760px;
+}
+
+.tabela-cronologia thead th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--especiaria);
+    text-align: left;
+    padding: 1.1rem 1.2rem;
+    background: rgba(201, 162, 39, 0.1);
+    border-bottom: 1px solid var(--borda);
+}
+
+.tabela-cronologia tbody td {
+    padding: 1.2rem;
+    border-bottom: 1px solid rgba(212, 163, 115, 0.12);
+    color: var(--texto-suave);
+    font-weight: 300;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.tabela-cronologia tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-cronologia tbody tr {
+    transition: background 0.3s;
+}
+
+.tabela-cronologia tbody tr:hover {
+    background: rgba(201, 162, 39, 0.06);
+}
+
+.ordem-celula {
+    width: 70px;
+    text-align: center;
+}
+
+.ordem-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(201, 162, 39, 0.15);
+    border: 1px solid var(--especiaria);
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: var(--especiaria);
+}
+
+.producao-celula strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.98rem;
+    color: var(--areia-clara);
+    margin-bottom: 0.25rem;
+}
+
+.tipo-producao {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--especiaria);
+    letter-spacing: 0.04em;
+}
+
+.tipo-producao-detalhe {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--texto-suave);
+    opacity: 0.7;
+    margin-top: 0.1rem;
+}
+
+.periodo-destaque {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--especiaria);
+    margin-bottom: 0.2rem;
+}
+
+.periodo-detalhe {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+.descricao-celula {
+    max-width: 420px;
+}
+
+.cronologia-nota {
+    max-width: 900px;
+    margin: 1.8rem auto 0;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    font-weight: 300;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.cronologia-nota strong {
+    color: var(--areia-clara);
+}
+
+@media (max-width: 700px) {
+    .tabela-cronologia {
+        font-size: 0.82rem;
+        min-width: 620px;
+    }
+
+    .tabela-cronologia thead th,
+    .tabela-cronologia tbody td {
+        padding: 0.9rem;
+    }
+}
+
 /* ========== RESPONSIVO ========== */
 @media (max-width: 900px) {
 
