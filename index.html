@@ -1,232 +1,641 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11100e">
-  <meta name="description" content="Um arquivo visual e interativo sobre o universo de Duna: personagens, casas, cronologia, Arrakis e os segredos do Imperium.">
-  <meta name="author" content="Projeto independente de fã">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="DUNA | Arquivo Imperial">
-  <meta property="og:description" content="A história de Arrakis, suas casas, personagens e a especiaria que move o universo.">
-  <meta property="og:image" content="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="dark">
-  <title>DUNA | Arquivo Imperial de Arrakis</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ourculturemag.com" crossorigin>
-  <link rel="preconnect" href="https://images2.minutemediacdn.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/scripts.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11100e">
+    <meta name="description"
+        content="Um arquivo visual e interativo sobre o universo de Duna: personagens, casas, cronologia, Arrakis e os segredos do Imperium.">
+    <meta name="author" content="Projeto independente de fã">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DUNA | Arquivo Imperial">
+    <meta property="og:description"
+        content="A história de Arrakis, suas casas, personagens e a especiaria que move o universo.">
+    <meta property="og:image" content="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="dark">
+    <title>DUNA | Arquivo Imperial de Arrakis</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://ourculturemag.com" crossorigin>
+    <link rel="preconnect" href="https://images2.minutemediacdn.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/scripts.js" defer></script>
 </head>
+
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
-  <header class="site-header" id="topo">
-    <a class="brand" href="#inicio" aria-label="Duna, voltar ao início">
-      <img src="assets/duna-mark.svg" alt="" width="38" height="38">
-      <span class="brand__word">DUNA</span>
-      <span class="brand__sub">ARQUIVO IMPERIAL</span>
-    </a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu de navegação">
-      <span></span><span></span>
-    </button>
-    <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
-      <a href="#universo">Universo</a><a href="#personagens">Personagens</a><a href="#casas">Casas</a><a href="#atlas">Arrakis</a><a href="#cronologia">Cronologia</a><a href="#codex">Codex</a><a href="#galeria">Galeria</a>
-    </nav>
-    <a class="header-index" href="#codex"><span class="header-index__dot"></span> ACESSAR ARQUIVO</a>
-  </header>
+    <header class="site-header" id="topo">
+        <a class="brand" href="#inicio" aria-label="Duna, voltar ao início">
+            <img src="assets/duna-mark.svg" alt="" width="38" height="38">
+            <span class="brand__word">DUNA</span>
+            <span class="brand__sub">ARQUIVO IMPERIAL</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
+            aria-label="Abrir menu de navegação">
+            <span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+            <a href="#universo">Universo</a><a href="#personagens">Personagens</a><a href="#casas">Casas</a><a
+                href="#atlas">Arrakis</a><a href="#cronologia">Cronologia</a><a href="#codex">Codex</a><a
+                href="#galeria">Galeria</a>
+        </nav>
+        <a class="header-index" href="#codex"><span class="header-index__dot"></span> ACESSAR ARQUIVO</a>
+    </header>
 
-  <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <img class="hero__image" src="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg" alt="Duas figuras atravessam uma paisagem de dunas sob a luz do deserto" fetchpriority="high">
-      <div class="hero__veil"></div><div class="hero__grain" aria-hidden="true"></div>
-      <div class="hero__content">
-        <p class="eyebrow"><span class="eyebrow__line"></span> REGISTRO IMPERIAL · PLANETA ARRAKIS</p>
-        <p class="hero__overline">A especiaria deve fluir</p>
-        <h1 id="hero-title">D<span>U</span>NA</h1>
-        <p class="hero__description">Um universo construído sobre areia, profecia e poder. Entre nos arquivos de Arrakis e descubra as forças que moldam o destino da humanidade.</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="#universo">Explorar o universo <span aria-hidden="true">↗</span></a>
-          <a class="button button--ghost" href="#cronologia">Consultar cronologia</a>
+    <main id="conteudo">
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <img class="hero__image" src="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg"
+                alt="Duas figuras atravessam uma paisagem de dunas sob a luz do deserto" fetchpriority="high">
+            <div class="hero__veil"></div>
+            <div class="hero__grain" aria-hidden="true"></div>
+            <div class="hero__content">
+                <p class="eyebrow"><span class="eyebrow__line"></span> REGISTRO IMPERIAL · PLANETA ARRAKIS</p>
+                <p class="hero__overline">A especiaria deve fluir</p>
+                <h1 id="hero-title">D<span>U</span>NA</h1>
+                <p class="hero__description">Um universo construído sobre areia, profecia e poder. Entre nos arquivos de
+                    Arrakis e descubra as forças que moldam o destino da humanidade.</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#universo">Explorar o universo <span
+                            aria-hidden="true">↗</span></a>
+                    <a class="button button--ghost" href="#cronologia">Consultar cronologia</a>
+                </div>
+            </div>
+            <div class="hero__coordinates" aria-label="Coordenadas ficcionais de Arrakis"><span>DESIGNATION:
+                    ARRAKIS</span><span>IMPERIAL ARCHIVE / 10.191 AG</span></div>
+            <a class="hero__scroll" href="#universo" aria-label="Rolar para conhecer o universo"><span></span> ROLE PARA
+                DESCOBRIR</a>
+            <div class="hero__ornament" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
+
+        <section class="intro section-shell" id="universo">
+            <div class="section-kicker"><span>01</span> O UNIVERSO</div>
+            <div class="intro__grid">
+                <div>
+                    <p class="section-label">UM IMPÉRIO. MILHARES DE ANOS. UM PLANETA.</p>
+                    <h2>O destino da humanidade<br><em>está escrito na areia.</em></h2>
+                </div>
+                <div class="intro__copy">
+                    <p><strong>Duna</strong>, criado por Frank Herbert e publicado em 1965, é um universo de ficção
+                        científica que mistura ecologia, política, religião, economia e disputas dinásticas.</p>
+                    <p>No centro de tudo está Arrakis: um planeta árido, lar dos Fremen e única fonte conhecida da
+                        Mélange, a especiaria que sustenta o poder imperial e torna possíveis as viagens interestelares.
+                    </p>
+                    <a class="text-link" href="#atlas">Conhecer Arrakis <span aria-hidden="true">⟶</span></a>
+                </div>
+            </div>
+            <div class="metrics" aria-label="Marcos do universo Duna">
+                <article class="metric"><span class="metric__value" data-count="1965">1965</span><span
+                        class="metric__label">Ano do romance original</span></article>
+                <article class="metric"><span class="metric__value" data-count="6">06</span><span
+                        class="metric__label">Romances de Frank Herbert</span></article>
+                <article class="metric"><span class="metric__value" data-count="10191">10.191</span><span
+                        class="metric__label">Ano da ascensão de Paul</span></article>
+                <article class="metric"><span class="metric__value">∞</span><span class="metric__label">Possibilidades
+                        do Imperium</span></article>
+            </div>
+        </section>
+
+        <section class="characters section-shell" id="personagens">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>02</span> FIGURAS DO IMPÉRIO</div>
+                    <h2>Rostos de <em>Arrakis</em></h2>
+                </div>
+                <p>Profetas, estrategistas, guerreiros e governantes. Cada vida é uma peça no tabuleiro imperial.</p>
+            </div>
+            <div class="character-grid">
+                <article class="character-card character-card--featured"><button class="character-card__trigger"
+                        type="button" data-dossier data-name="Paul Atreides"
+                        data-role="Muad'Dib · Herdeiro da Casa Atreides" data-house="Casa Atreides"
+                        data-image="https://pimg.mk.co.kr/news/cms/202402/23/news-p.v1.20240223.5db731d12c16432a90a671349d766769_R.jpeg"
+                        data-description="Herdeiro da Casa Atreides, Paul chega a Arrakis em meio a uma conspiração política. Entre os Fremen, assume o nome Muad'Dib e passa a ser visto por muitos como o Lisan al-Gaib. Sua ascensão coloca em movimento consequências que ultrapassam suas próprias intenções."><img
+                            src="https://pimg.mk.co.kr/news/cms/202402/23/news-p.v1.20240223.5db731d12c16432a90a671349d766769_R.jpeg"
+                            alt="Paul Atreides, interpretado por Timothée Chalamet" loading="lazy"><span
+                            class="character-card__shade"></span><span class="character-card__number">01 /
+                            ATREIDES</span><span class="character-card__info"><strong>Paul
+                                Atreides</strong><small>Timothée Chalamet</small></span><span
+                            class="character-card__open" aria-hidden="true">↗</span></button></article>
+                <article class="character-card"><button class="character-card__trigger" type="button" data-dossier
+                        data-name="Chani" data-role="Guerreira Fremen" data-house="Povo Fremen"
+                        data-image="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg"
+                        data-description="Guerreira Fremen, habilidosa e independente. Chani conhece os perigos de Arrakis e questiona a crença em um salvador estrangeiro. Sua relação com Paul é atravessada pelo amor, pela política e pelo futuro de seu povo."><img
+                            src="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg"
+                            alt="Chani, interpretada por Zendaya, em traje Fremen" loading="lazy"><span
+                            class="character-card__shade"></span><span class="character-card__number">02 /
+                            FREMEN</span><span
+                            class="character-card__info"><strong>Chani</strong><small>Zendaya</small></span><span
+                            class="character-card__open" aria-hidden="true">↗</span></button></article>
+                <article class="character-card"><button class="character-card__trigger" type="button" data-dossier
+                        data-name="Lady Jessica" data-role="Reverenda Madre · Bene Gesserit"
+                        data-house="Bene Gesserit / Atreides"
+                        data-image="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter"
+                        data-description="Concubina do Duque Leto e mãe de Paul e Alia. Treinada pelas Bene Gesserit, Jessica domina técnicas físicas e mentais extraordinárias. Sua decisão de dar à luz um filho, contrariando as ordens da Irmandade, altera o curso de um programa genético secular."><img
+                            src="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter"
+                            alt="Lady Jessica, interpretada por Rebecca Ferguson" loading="lazy"><span
+                            class="character-card__shade"></span><span class="character-card__number">03 / BENE
+                            GESSERIT</span><span class="character-card__info"><strong>Lady
+                                Jessica</strong><small>Rebecca Ferguson</small></span><span class="character-card__open"
+                            aria-hidden="true">↗</span></button></article>
+                <article class="character-card"><button class="character-card__trigger" type="button" data-dossier
+                        data-name="Stilgar" data-role="Naib · Líder Fremen" data-house="Povo Fremen"
+                        data-image="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg"
+                        data-description="Naib de Sietch Tabr, Stilgar é um líder respeitado, guia do deserto e guardião das tradições Fremen. Sua fé em Paul cresce à medida que os acontecimentos parecem confirmar antigas profecias."><img
+                            src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg"
+                            alt="Stilgar, interpretado por Javier Bardem" loading="lazy"><span
+                            class="character-card__shade"></span><span class="character-card__number">04 /
+                            FREMEN</span><span class="character-card__info"><strong>Stilgar</strong><small>Javier
+                                Bardem</small></span><span class="character-card__open"
+                            aria-hidden="true">↗</span></button></article>
+                <article class="character-card"><button class="character-card__trigger" type="button" data-dossier
+                        data-name="Barão Vladimir Harkonnen" data-role="Chefe da Casa Harkonnen"
+                        data-house="Casa Harkonnen"
+                        data-image="https://imgix.bustle.com/uploads/image/2022/2/21/1ddcbbc8-d868-4bcf-8f87-d605c02efd3a-baron-harkonnen.jpeg?auto=format%2Ccompress&dpr=2&fit=max&h=671&q=50&w=1000"
+                        data-description="Chefe da Casa Harkonnen, o Barão governa por meio de coerção, manipulação e violência. Sua rivalidade com os Atreides é um dos motores políticos centrais da saga."><img
+                            src="https://imgix.bustle.com/uploads/image/2022/2/21/1ddcbbc8-d868-4bcf-8f87-d605c02efd3a-baron-harkonnen.jpeg?auto=format%2Ccompress&dpr=2&fit=max&h=671&q=50&w=1000"
+                            alt="Barão Vladimir Harkonnen, interpretado por Stellan Skarsgård" loading="lazy"><span
+                            class="character-card__shade"></span><span class="character-card__number">05 /
+                            HARKONNEN</span><span class="character-card__info"><strong>Barão
+                                Harkonnen</strong><small>Stellan Skarsgård</small></span><span
+                            class="character-card__open" aria-hidden="true">↗</span></button></article>
+            </div>
+            <p class="section-footnote">Seleção de personagens das adaptações cinematográficas. Abra um dossiê para
+                consultar o registro completo.</p>
+        </section>
+
+        <section class="houses section-shell" id="casas">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>03</span> POLÍTICA E PODER</div>
+                    <h2>As grandes <em>Casas</em></h2>
+                </div>
+                <p>O poder do Imperium é dividido entre linhagens, ordens e povos. Cada facção defende sua própria visão
+                    de futuro.</p>
+            </div>
+            <div class="house-grid">
+                <article class="house-card house-card--atreides">
+                    <div class="house-card__top"><span>CASA NOBRE</span><span class="house-card__index">I</span></div>
+                    <div class="sigil sigil--atreides" aria-hidden="true"><svg viewBox="0 0 100 100">
+                            <path d="M50 10 18 34l32 12 32-12L50 10Z" />
+                            <path d="M18 34 50 90l32-56M50 46v44" />
+                            <path d="m31 54 19-8 19 8" />
+                        </svg></div>
+                    <h3>Atreides</h3>
+                    <p>Honra, liderança e lealdade. Originária de Caladan, a Casa Atreides assume a administração de
+                        Arrakis antes de ser alvo de uma conspiração imperial.</p><span class="house-card__motto">“Aqui
+                        estou. Aqui permaneço.”</span>
+                </article>
+                <article class="house-card house-card--harkonnen">
+                    <div class="house-card__top"><span>CASA NOBRE</span><span class="house-card__index">II</span></div>
+                    <div class="sigil sigil--harkonnen" aria-hidden="true"><svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="31" />
+                            <path
+                                d="M50 7v21M50 72v21M7 50h21M72 50h21M20 20l15 15M65 65l15 15M80 20 65 35M35 65 20 80" />
+                            <circle cx="50" cy="50" r="9" />
+                        </svg></div>
+                    <h3>Harkonnen</h3>
+                    <p>Uma linhagem marcada por brutalidade, controle industrial e ambição. Seu domínio sobre Arrakis
+                        foi construído pela exploração da especiaria.</p><span class="house-card__motto">Giedi Prime ·
+                        Poder pelo medo</span>
+                </article>
+                <article class="house-card house-card--corrino">
+                    <div class="house-card__top"><span>CASA IMPERIAL</span><span class="house-card__index">III</span>
+                    </div>
+                    <div class="sigil sigil--corrino" aria-hidden="true"><svg viewBox="0 0 100 100">
+                            <path d="M50 9 82 28v43L50 91 18 71V28L50 9Z" />
+                            <path d="M50 25 61 42l-11 8-11-8 11-17ZM29 68h42M36 57l14-7 14 7-14 16-14-16Z" />
+                        </svg></div>
+                    <h3>Corrino</h3>
+                    <p>A dinastia imperial que governa o universo conhecido antes da ascensão de Paul. Seu poder depende
+                        do equilíbrio entre as Grandes Casas.</p><span class="house-card__motto">Salusa Secundus · Trono
+                        Imperial</span>
+                </article>
+                <article class="house-card house-card--bene">
+                    <div class="house-card__top"><span>ORDEM</span><span class="house-card__index">IV</span></div>
+                    <div class="sigil sigil--bene" aria-hidden="true"><svg viewBox="0 0 100 100">
+                            <path d="M50 12c-18 12-23 27-13 42 5 8 11 13 13 24 2-11 8-16 13-24 10-15 5-30-13-42Z" />
+                            <path d="M24 75c13-8 25-8 26 3 1-11 13-11 26-3M50 17v53" />
+                        </svg></div>
+                    <h3>Bene Gesserit</h3>
+                    <p>Irmandade dedicada ao treinamento mental, à influência política e a um programa genético de longo
+                        prazo que atravessa gerações.</p><span class="house-card__motto">A Voz · A Missionaria
+                        Protectiva</span>
+                </article>
+                <article class="house-card house-card--fremen">
+                    <div class="house-card__top"><span>POVO DE ARRAKIS</span><span class="house-card__index">V</span>
+                    </div>
+                    <div class="sigil sigil--fremen" aria-hidden="true"><svg viewBox="0 0 100 100">
+                            <path d="M10 66c15-9 24-9 40 0s25 9 40 0M10 78c15-9 24-9 40 0s25 9 40 0" />
+                            <path d="M17 48c15-14 23-14 33-2 10-12 18-12 33 2M50 12v28M39 25l11 15 11-15" />
+                        </svg></div>
+                    <h3>Fremen</h3>
+                    <p>Povo nativo de Arrakis. Sua cultura nasceu da adaptação extrema ao deserto, da preservação da
+                        água e do sonho de transformar o planeta.</p><span class="house-card__motto">O deserto é nosso
+                        lar</span>
+                </article>
+                <article class="house-card house-card--guild">
+                    <div class="house-card__top"><span>GUILDA</span><span class="house-card__index">VI</span></div>
+                    <div class="sigil sigil--guild" aria-hidden="true"><svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="33" />
+                            <ellipse cx="50" cy="50" rx="13" ry="33" />
+                            <path d="M17 50h66M28 28c13 8 31 8 44 0M28 72c13-8 31-8 44 0" />
+                        </svg></div>
+                    <h3>Guilda Espacial</h3>
+                    <p>Monopólio da navegação interestelar. Seus navegadores dependem da Mélange para presciência e para
+                        traçar rotas seguras pelo espaço.</p><span class="house-card__motto">O caminho entre as
+                        estrelas</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="atlas section-shell" id="atlas">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>04</span> GEOGRAFIA PLANETÁRIA</div>
+                    <h2>Atlas de <em>Arrakis</em></h2>
+                </div>
+                <p>Um mundo de extremos. A geografia define os limites da sobrevivência e o valor estratégico de cada
+                    região.</p>
+            </div>
+            <div class="atlas-layout">
+                <div class="atlas-map-wrap">
+                    <img class="atlas-map" src="assets/arrakis-map.svg"
+                        alt="Mapa artístico e não cartográfico de Arrakis, com regiões desérticas, bacias e pontos de referência">
+                    <button class="map-point map-point--north" type="button"
+                        data-atlas="O norte de Arrakis abriga regiões rochosas e áreas de atividade humana. A topografia oferece abrigo contra as grandes extensões abertas de areia."
+                        aria-label="Informações sobre o norte de Arrakis"><span></span><b>01</b></button>
+                    <button class="map-point map-point--sietch" type="button"
+                        data-atlas="Os sietches são comunidades Fremen escondidas em formações rochosas. São centros de vida comunitária, treinamento e preservação da água."
+                        aria-label="Informações sobre os sietches Fremen"><span></span><b>02</b></button>
+                    <button class="map-point map-point--basin" type="button"
+                        data-atlas="A bacia de Arrakeen concentra o centro político e administrativo do planeta. O controle desta região significa influência direta sobre a produção de especiaria."
+                        aria-label="Informações sobre a bacia de Arrakeen"><span></span><b>03</b></button>
+                    <button class="map-point map-point--south" type="button"
+                        data-atlas="O sul profundo é associado às comunidades Fremen mais tradicionais e a vastas áreas de deserto aberto, difíceis de atravessar para quem não conhece os caminhos."
+                        aria-label="Informações sobre o sul profundo"><span></span><b>04</b></button>
+                    <div class="atlas-map__stamp">AR<br>RAKIS</div>
+                </div>
+                <aside class="atlas-info"><span class="atlas-info__index">FIELD NOTES / 04</span>
+                    <p class="section-label">REGISTRO DE CAMPO</p>
+                    <h3 id="atlas-title">Um planeta<br><em>de extremos.</em></h3>
+                    <p id="atlas-description">Selecione um marcador no mapa para consultar informações sobre regiões e
+                        pontos importantes de Arrakis.</p>
+                    <div class="atlas-facts">
+                        <div><span>RECURSO VITAL</span><strong>Mélange</strong></div>
+                        <div><span>POVO NATIVO</span><strong>Fremen</strong></div>
+                        <div><span>AMEAÇA NATURAL</span><strong>Shai-Hulud</strong></div>
+                    </div>
+                    <p class="section-footnote">Representação artística inspirada no universo ficcional. Não é um mapa
+                        canônico nem está em escala.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="timeline-section section-shell" id="cronologia">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>05</span> REGISTROS HISTÓRICOS</div>
+                    <h2>O tempo do <em>Imperium</em></h2>
+                </div>
+                <p>Uma linha de referência para compreender os eventos que alteraram o rumo da humanidade.</p>
+            </div>
+            <div class="timeline">
+                <article class="timeline-event"><span class="timeline-event__date">201–108 BG</span>
+                    <div><span class="timeline-event__tag">ANTES DA GUILDA</span>
+                        <h3>Jihad Butleriana</h3>
+                        <p>A humanidade se rebela contra as máquinas pensantes. A proibição de inteligências artificiais
+                            transforma a organização social e tecnológica do universo.</p>
+                    </div>
+                </article>
+                <article class="timeline-event"><span class="timeline-event__date">0 AG</span>
+                    <div><span class="timeline-event__tag">NOVA ERA</span>
+                        <h3>Fundação da Guilda Espacial</h3>
+                        <p>O calendário imperial passa a usar a fundação da Guilda como marco, consolidando o transporte
+                            interestelar como eixo da civilização.</p>
+                    </div>
+                </article>
+                <article class="timeline-event"><span class="timeline-event__date">10.191 AG</span>
+                    <div><span class="timeline-event__tag">DUNA</span>
+                        <h3>A Casa Atreides chega a Arrakis</h3>
+                        <p>O Duque Leto recebe o feudo de Arrakis. A mudança de poder é, na realidade, uma armadilha
+                            preparada pelo Imperador e pelos Harkonnen.</p>
+                    </div>
+                </article>
+                <article class="timeline-event"><span class="timeline-event__date">10.193 AG</span>
+                    <div><span class="timeline-event__tag">ASCENSÃO</span>
+                        <h3>Paul assume o trono</h3>
+                        <p>Paul se alia aos Fremen, derrota seus inimigos e assume o trono imperial. A vitória
+                            desencadeia uma jihad que se espalha pelo universo.</p>
+                    </div>
+                </article>
+                <article class="timeline-event"><span class="timeline-event__date">MILÊNIOS DEPOIS</span>
+                    <div><span class="timeline-event__tag">O DEUS IMPERADOR</span>
+                        <h3>O Caminho Dourado</h3>
+                        <p>Leto II conduz a humanidade por um reinado extraordinariamente longo, buscando evitar sua
+                            extinção por meio de um futuro controlado.</p>
+                    </div>
+                </article>
+                <article class="timeline-event"><span class="timeline-event__date">APÓS O REINADO</span>
+                    <div><span class="timeline-event__tag">A DISPERSÃO</span>
+                        <h3>A humanidade se espalha</h3>
+                        <p>A morte de Leto II desencadeia a Dispersão, levando populações humanas a regiões
+                            desconhecidas do universo e mudando o equilíbrio de poder.</p>
+                    </div>
+                </article>
+            </div>
+            <p class="section-footnote">Datas e intervalos seguem referências gerais da cronologia literária. Algumas
+                adaptações condensam ou alteram acontecimentos.</p>
+        </section>
+
+        <section class="lineage section-shell" id="linhagens">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>06</span> SANGUE E LEGADO</div>
+                    <h2>Linhas de <em>sucessão</em></h2>
+                </div>
+                <p>Casamentos, heranças e descendência são ferramentas políticas tão poderosas quanto exércitos.</p>
+            </div>
+            <div class="lineage-board">
+                <div class="lineage-row lineage-row--origin">
+                    <article class="lineage-node lineage-node--harkonnen"><span>CASA HARKONNEN</span><strong>Barão
+                            Vladimir</strong><small>Patriarca</small></article>
+                    <article class="lineage-node lineage-node--atreides"><span>CASA ATREIDES</span><strong>Duque
+                            Leto</strong><small>Duque de Caladan</small></article>
+                    <article class="lineage-node lineage-node--bene"><span>BENE GESSERIT</span><strong>Lady
+                            Jessica</strong><small>Filha do Barão · Concubina de Leto</small></article>
+                </div>
+                <div class="lineage-connector"><span>JESSICA + LETO</span></div>
+                <div class="lineage-row lineage-row--middle">
+                    <article class="lineage-node lineage-node--atreides"><span>HERDEIRO</span><strong>Paul
+                            Atreides</strong><small>Muad'Dib · Imperador</small></article>
+                    <article class="lineage-node lineage-node--atreides"><span>DESCENDÊNCIA</span><strong>Alia
+                            Atreides</strong><small>Irmã de Paul</small></article>
+                </div>
+                <div class="lineage-connector"><span>PAUL + CHANI</span></div>
+                <div class="lineage-row lineage-row--heirs">
+                    <article class="lineage-node lineage-node--fremen"><span>GERAÇÃO SEGUINTE</span><strong>Leto
+                            II</strong><small>O Deus Imperador</small></article>
+                    <article class="lineage-node lineage-node--fremen"><span>GERAÇÃO
+                            SEGUINTE</span><strong>Ghanima</strong><small>Irmã gêmea de Leto II</small></article>
+                </div>
+                <p class="lineage-note">Esquema simplificado de relações familiares da saga original. Não representa
+                    todas as ramificações ou casamentos políticos do universo.</p>
+            </div>
+        </section>
+
+        <section class="codex section-shell" id="codex">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>07</span> BIBLIOTECA DO IMPERIUM</div>
+                    <h2>Codex <em>Imperial</em></h2>
+                </div>
+                <p>Pesquise conceitos, organizações e lugares. Conhecimento é poder; no Imperium, informação também é
+                    sobrevivência.</p>
+            </div>
+            <div class="codex-tools">
+                <label class="search-field"><span class="sr-only">Buscar no Codex Imperial</span><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8" />
+                        <path d="m16 16 5 5" />
+                    </svg><input id="codex-search" type="search" placeholder="Buscar termo, facção ou região..."
+                        autocomplete="off"></label>
+                <div class="codex-filters" role="group" aria-label="Filtrar entradas do Codex"><button
+                        class="filter-button is-active" type="button" data-filter="all"
+                        aria-pressed="true">Todos</button><button class="filter-button" type="button" data-filter="term"
+                        aria-pressed="false">Conceitos</button><button class="filter-button" type="button"
+                        data-filter="faction" aria-pressed="false">Facções</button><button class="filter-button"
+                        type="button" data-filter="place" aria-pressed="false">Lugares</button></div>
+            </div>
+            <p class="codex-count" id="codex-count" aria-live="polite">12 registros disponíveis</p>
+            <div class="codex-grid" id="codex-grid">
+                <article class="codex-entry" data-category="place"
+                    data-search="arrakis duna planeta deserto especiaria"><span>LOCALIZAÇÃO / 001</span>
+                    <h3>Arrakis</h3>
+                    <p>Planeta desértico também conhecido como Duna, única fonte natural conhecida de Mélange.</p>
+                </article>
+                <article class="codex-entry" data-category="term"
+                    data-search="melange especiaria spice presciencia vida"><span>SUBSTÂNCIA / 002</span>
+                    <h3>Mélange</h3>
+                    <p>A especiaria prolonga a vida, amplia a consciência e é indispensável à navegação da Guilda.</p>
+                </article>
+                <article class="codex-entry" data-category="term" data-search="shai hulud verme areia minhoca gigante">
+                    <span>FAUNA / 003</span>
+                    <h3>Shai-Hulud</h3>
+                    <p>Nome reverenciado pelos Fremen para os gigantescos vermes da areia que atravessam o deserto.</p>
+                </article>
+                <article class="codex-entry" data-category="term" data-search="mentat computador humano logica calculo">
+                    <span>DISCIPLINA / 004</span>
+                    <h3>Mentat</h3>
+                    <p>Indivíduo treinado para desenvolver capacidades excepcionais de lógica, memória e análise.</p>
+                </article>
+                <article class="codex-entry" data-category="term"
+                    data-search="kwisatz haderach bene gesserit programa genetico"><span>PROFECIA / 005</span>
+                    <h3>Kwisatz Haderach</h3>
+                    <p>Figura prevista pelo programa genético das Bene Gesserit, capaz de acessar memórias ancestrais.
+                    </p>
+                </article>
+                <article class="codex-entry" data-category="term"
+                    data-search="muad dib paul atreides nome fremen rato deserto"><span>IDENTIDADE / 006</span>
+                    <h3>Muad'Dib</h3>
+                    <p>Nome Fremen adotado por Paul Atreides, referência ao rato-do-deserto e à capacidade de
+                        sobreviver.</p>
+                </article>
+                <article class="codex-entry" data-category="faction"
+                    data-search="bene gesserit irmandade ordem feminina voz"><span>ORDEM / 007</span>
+                    <h3>Bene Gesserit</h3>
+                    <p>Irmandade que combina treinamento físico e mental, influência política e planejamento genético.
+                    </p>
+                </article>
+                <article class="codex-entry" data-category="faction"
+                    data-search="fremen povo nativo arrakis fremen sietch"><span>POVO / 008</span>
+                    <h3>Fremen</h3>
+                    <p>Habitantes nativos de Arrakis, conhecidos por sua disciplina, resistência e cultura de
+                        preservação da água.</p>
+                </article>
+                <article class="codex-entry" data-category="faction"
+                    data-search="guilda espacial navegadores viagens espaciais"><span>ORGANIZAÇÃO / 009</span>
+                    <h3>Guilda Espacial</h3>
+                    <p>Instituição que monopoliza o transporte interestelar e depende da especiaria para orientar seus
+                        navegadores.</p>
+                </article>
+                <article class="codex-entry" data-category="term"
+                    data-search="gom jabbar teste humanidade bene gesserit agonia"><span>ARTEFATO / 010</span>
+                    <h3>Gom Jabbar</h3>
+                    <p>Agulha envenenada usada em um teste da Bene Gesserit que avalia controle e consciência diante da
+                        dor.</p>
+                </article>
+                <article class="codex-entry" data-category="place"
+                    data-search="caladan planeta casa atreides oceano agua"><span>LOCALIZAÇÃO / 011</span>
+                    <h3>Caladan</h3>
+                    <p>Planeta natal da Casa Atreides, marcado por oceanos, clima úmido e abundância de água.</p>
+                </article>
+                <article class="codex-entry" data-category="place"
+                    data-search="giedi prime planeta harkonnen industrial"><span>LOCALIZAÇÃO / 012</span>
+                    <h3>Giedi Prime</h3>
+                    <p>Mundo industrial e austero associado à Casa Harkonnen e à sua estrutura de poder.</p>
+                </article>
+            </div>
+            <p class="codex-empty" id="codex-empty" hidden>Nenhum registro encontrado. Tente outro termo de busca.</p>
+        </section>
+
+        <section class="productions section-shell" id="producoes">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>08</span> ADAPTAÇÕES</div>
+                    <h2>A saga nas <em>telas</em></h2>
+                </div>
+                <p>Uma jornada que atravessou décadas, linguagens e diferentes interpretações visuais.</p>
+            </div>
+            <div class="production-list">
+                <article class="production-item"><span class="production-year">1984</span>
+                    <div>
+                        <h3>Duna</h3>
+                        <p>Longa-metragem dirigido por David Lynch, primeira grande adaptação cinematográfica do
+                            romance.</p>
+                    </div><span class="production-type">FILME</span>
+                </article>
+                <article class="production-item"><span class="production-year">2000</span>
+                    <div>
+                        <h3>Duna</h3>
+                        <p>Minissérie televisiva que adapta o primeiro romance de Frank Herbert.</p>
+                    </div><span class="production-type">MINISSÉRIE</span>
+                </article>
+                <article class="production-item"><span class="production-year">2003</span>
+                    <div>
+                        <h3>Os Filhos de Duna</h3>
+                        <p>Minissérie que adapta os romances O Messias de Duna e Os Filhos de Duna.</p>
+                    </div><span class="production-type">MINISSÉRIE</span>
+                </article>
+                <article class="production-item"><span class="production-year">2021</span>
+                    <div>
+                        <h3>Duna: Parte Um</h3>
+                        <p>Primeira parte da adaptação de Denis Villeneuve para o cinema contemporâneo.</p>
+                    </div><span class="production-type">FILME</span>
+                </article>
+                <article class="production-item"><span class="production-year">2024</span>
+                    <div>
+                        <h3>Duna: Parte Dois</h3>
+                        <p>Continua a jornada de Paul e sua aproximação dos Fremen, culminando na disputa pelo trono.
+                        </p>
+                    </div><span class="production-type">FILME</span>
+                </article>
+                <article class="production-item production-item--current"><span class="production-year">2026</span>
+                    <div>
+                        <h3>Duna: Parte Três</h3>
+                        <p>O capítulo final da trilogia de Denis Villeneuve, inspirado em O Messias de Duna. Em cartaz.
+                        </p><a href="https://www.dunemovie.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-link">Site oficial do filme <span aria-hidden="true">↗</span></a>
+                    </div><span class="production-type">EM CARTAZ</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="gallery section-shell" id="galeria">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>09</span> REGISTRO VISUAL</div>
+                    <h2>Imagens do <em>deserto</em></h2>
+                </div>
+                <p>Fragmentos visuais das paisagens e personagens que dão forma à saga. Selecione uma imagem para
+                    ampliar.</p>
+            </div>
+            <div class="gallery-grid">
+                <button class="gallery-item gallery-item--wide" type="button" data-lightbox
+                    data-src="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg"
+                    data-alt="Duas figuras atravessam dunas extensas de Arrakis"><img
+                        src="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg"
+                        alt="Duas figuras atravessam dunas extensas de Arrakis" loading="lazy"><span>01 / AS DUNAS DE
+                        ARRAKIS</span><i aria-hidden="true">↗</i></button>
+                <button class="gallery-item" type="button" data-lightbox
+                    data-src="https://pimg.mk.co.kr/news/cms/202402/23/news-p.v1.20240223.5db731d12c16432a90a671349d766769_R.jpeg"
+                    data-alt="Paul Atreides em traje do deserto"><img
+                        src="https://pimg.mk.co.kr/news/cms/202402/23/news-p.v1.20240223.5db731d12c16432a90a671349d766769_R.jpeg"
+                        alt="Paul Atreides em traje do deserto" loading="lazy"><span>02 / MUAD'DIB</span><i
+                        aria-hidden="true">↗</i></button>
+                <button class="gallery-item" type="button" data-lightbox
+                    data-src="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg"
+                    data-alt="Chani em armadura Fremen"><img
+                        src="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg"
+                        alt="Chani em armadura Fremen" loading="lazy"><span>03 / POVO FREMEN</span><i
+                        aria-hidden="true">↗</i></button>
+                <button class="gallery-item" type="button" data-lightbox
+                    data-src="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter"
+                    data-alt="Lady Jessica em traje cerimonial"><img
+                        src="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter"
+                        alt="Lady Jessica em traje cerimonial" loading="lazy"><span>04 / BENE GESSERIT</span><i
+                        aria-hidden="true">↗</i></button>
+                <button class="gallery-item" type="button" data-lightbox
+                    data-src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg"
+                    data-alt="Stilgar, líder Fremen, em traje do deserto"><img
+                        src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg"
+                        alt="Stilgar, líder Fremen, em traje do deserto" loading="lazy"><span>05 / STILGAR</span><i
+                        aria-hidden="true">↗</i></button>
+            </div>
+        </section>
+
+        <section class="sources section-shell" id="fontes">
+            <div class="sources__inner">
+                <div>
+                    <div class="section-kicker"><span>10</span> REGISTRO DE ORIGEM</div>
+                    <h2>Conhecimento exige<br><em>fontes confiáveis.</em></h2>
+                </div>
+                <div class="sources__links">
+                    <a href="https://www.dunemovie.com/" target="_blank" rel="noopener noreferrer">Duna: Parte Três ·
+                        Site oficial <span>↗</span></a>
+                    <a href="https://www.legendary.com/film/dune-part-two/" target="_blank"
+                        rel="noopener noreferrer">Legendary Pictures · Duna: Parte Dois <span>↗</span></a>
+                    <a href="https://www.britannica.com/topic/Dune-novel-by-Herbert" target="_blank"
+                        rel="noopener noreferrer">Encyclopaedia Britannica · Duna <span>↗</span></a>
+                    <a href="https://www.theguardian.com/books/2015/aug/27/dune-frank-herbert-50-years" target="_blank"
+                        rel="noopener noreferrer">The Guardian · 50 anos de Duna <span>↗</span></a>
+                </div>
+            </div>
+            <div class="image-credits"><strong>Créditos visuais:</strong> imagens de divulgação e stills de filmes são
+                exibidas por links externos de publicações e distribuidores. Os direitos permanecem com seus titulares:
+                <a href="https://ourculturemag.com/2022/01/10/15-of-the-best-stills-from-dune-2021/" target="_blank"
+                    rel="noopener noreferrer">Our Culture</a>, <a
+                    href="https://www.salon.com/2024/03/09/dune-zendaya-chani-savior/" target="_blank"
+                    rel="noopener noreferrer">Salon</a>, <a
+                    href="https://www.digitalspy.com/movies/a60095149/rebecca-ferguson-chris-pratt-mercy/"
+                    target="_blank" rel="noopener noreferrer">Digital Spy</a>, <a
+                    href="https://winteriscoming.net/posts/dune-director-is-happy-that-stilgar-javier-bardem-became-the-movie-s-comedy-mvp-01hwqy57f8ed"
+                    target="_blank" rel="noopener noreferrer">Winter Is Coming</a> e <a
+                    href="https://www.inverse.com/entertainment/abolish-the-fat-villain-trope" target="_blank"
+                    rel="noopener noreferrer">Inverse</a>. Os links podem ser alterados pelos respectivos sites.</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand brand--footer" href="#inicio"><img src="assets/duna-mark.svg" alt="" width="34"
+                height="34"><span class="brand__word">DUNA</span></a>
+        <p>Um arquivo independente dedicado ao universo criado por Frank Herbert.</p>
+        <div class="footer-bottom"><span>PROJETO DE FÃ · SEM VÍNCULO OFICIAL COM OS DETENTORES DA FRANQUIA</span><a
+                href="#topo">VOLTAR AO TOPO ↑</a></div>
+        <p class="footer-signature">O deserto não esquece.</p>
+    </footer>
+
+    <dialog class="detail-dialog" id="dossier-dialog" aria-labelledby="dossier-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Fechar dossiê">×</button></form>
+        <div class="detail-dialog__image"><img id="dossier-image" src="" alt=""></div>
+        <div class="detail-dialog__content">
+            <p class="section-label" id="dossier-house"></p><span class="detail-dialog__role" id="dossier-role"></span>
+            <h2 id="dossier-title"></h2>
+            <p id="dossier-description"></p><span class="detail-dialog__watermark">IMPERIAL ARCHIVE</span>
         </div>
-      </div>
-      <div class="hero__coordinates" aria-label="Coordenadas ficcionais de Arrakis"><span>DESIGNATION: ARRAKIS</span><span>IMPERIAL ARCHIVE / 10.191 AG</span></div>
-      <a class="hero__scroll" href="#universo" aria-label="Rolar para conhecer o universo"><span></span> ROLE PARA DESCOBRIR</a>
-      <div class="hero__ornament" aria-hidden="true"><span></span><span></span><span></span></div>
-    </section>
-
-    <section class="intro section-shell" id="universo">
-      <div class="section-kicker"><span>01</span> O UNIVERSO</div>
-      <div class="intro__grid">
-        <div><p class="section-label">UM IMPÉRIO. MILHARES DE ANOS. UM PLANETA.</p><h2>O destino da humanidade<br><em>está escrito na areia.</em></h2></div>
-        <div class="intro__copy">
-          <p><strong>Duna</strong>, criado por Frank Herbert e publicado em 1965, é um universo de ficção científica que mistura ecologia, política, religião, economia e disputas dinásticas.</p>
-          <p>No centro de tudo está Arrakis: um planeta árido, lar dos Fremen e única fonte conhecida da Mélange, a especiaria que sustenta o poder imperial e torna possíveis as viagens interestelares.</p>
-          <a class="text-link" href="#atlas">Conhecer Arrakis <span aria-hidden="true">⟶</span></a>
-        </div>
-      </div>
-      <div class="metrics" aria-label="Marcos do universo Duna">
-        <article class="metric"><span class="metric__value" data-count="1965">1965</span><span class="metric__label">Ano do romance original</span></article>
-        <article class="metric"><span class="metric__value" data-count="6">06</span><span class="metric__label">Romances de Frank Herbert</span></article>
-        <article class="metric"><span class="metric__value" data-count="10191">10.191</span><span class="metric__label">Ano da ascensão de Paul</span></article>
-        <article class="metric"><span class="metric__value">∞</span><span class="metric__label">Possibilidades do Imperium</span></article>
-      </div>
-    </section>
-
-    <section class="characters section-shell" id="personagens">
-      <div class="section-heading"><div><div class="section-kicker"><span>02</span> FIGURAS DO IMPÉRIO</div><h2>Rostos de <em>Arrakis</em></h2></div><p>Profetas, estrategistas, guerreiros e governantes. Cada vida é uma peça no tabuleiro imperial.</p></div>
-      <div class="character-grid">
-        <article class="character-card character-card--featured"><button class="character-card__trigger" type="button" data-dossier data-name="Paul Atreides" data-role="Muad'Dib · Herdeiro da Casa Atreides" data-house="Casa Atreides" data-image="https://hips.hearstapps.com/hmg-prod/images/timothee-chalamet-as-paul-atreides-dune-part-2-65d38d5314f26.jpg?crop=0.496xw%3A0.941xh%3B0.225xw%2C0.0382xh&resize=1200%3A%2A" data-description="Herdeiro da Casa Atreides, Paul chega a Arrakis em meio a uma conspiração política. Entre os Fremen, assume o nome Muad'Dib e passa a ser visto por muitos como o Lisan al-Gaib. Sua ascensão coloca em movimento consequências que ultrapassam suas próprias intenções."><img src="https://hips.hearstapps.com/hmg-prod/images/timothee-chalamet-as-paul-atreides-dune-part-2-65d38d5314f26.jpg?crop=0.496xw%3A0.941xh%3B0.225xw%2C0.0382xh&resize=1200%3A%2A" alt="Paul Atreides, interpretado por Timothée Chalamet" loading="lazy"><span class="character-card__shade"></span><span class="character-card__number">01 / ATREIDES</span><span class="character-card__info"><strong>Paul Atreides</strong><small>Timothée Chalamet</small></span><span class="character-card__open" aria-hidden="true">↗</span></button></article>
-        <article class="character-card"><button class="character-card__trigger" type="button" data-dossier data-name="Chani" data-role="Guerreira Fremen" data-house="Povo Fremen" data-image="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg" data-description="Guerreira Fremen, habilidosa e independente. Chani conhece os perigos de Arrakis e questiona a crença em um salvador estrangeiro. Sua relação com Paul é atravessada pelo amor, pela política e pelo futuro de seu povo."><img src="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg" alt="Chani, interpretada por Zendaya, em traje Fremen" loading="lazy"><span class="character-card__shade"></span><span class="character-card__number">02 / FREMEN</span><span class="character-card__info"><strong>Chani</strong><small>Zendaya</small></span><span class="character-card__open" aria-hidden="true">↗</span></button></article>
-        <article class="character-card"><button class="character-card__trigger" type="button" data-dossier data-name="Lady Jessica" data-role="Reverenda Madre · Bene Gesserit" data-house="Bene Gesserit / Atreides" data-image="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter" data-description="Concubina do Duque Leto e mãe de Paul e Alia. Treinada pelas Bene Gesserit, Jessica domina técnicas físicas e mentais extraordinárias. Sua decisão de dar à luz um filho, contrariando as ordens da Irmandade, altera o curso de um programa genético secular."><img src="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter" alt="Lady Jessica, interpretada por Rebecca Ferguson" loading="lazy"><span class="character-card__shade"></span><span class="character-card__number">03 / BENE GESSERIT</span><span class="character-card__info"><strong>Lady Jessica</strong><small>Rebecca Ferguson</small></span><span class="character-card__open" aria-hidden="true">↗</span></button></article>
-        <article class="character-card"><button class="character-card__trigger" type="button" data-dossier data-name="Stilgar" data-role="Naib · Líder Fremen" data-house="Povo Fremen" data-image="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg" data-description="Naib de Sietch Tabr, Stilgar é um líder respeitado, guia do deserto e guardião das tradições Fremen. Sua fé em Paul cresce à medida que os acontecimentos parecem confirmar antigas profecias."><img src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg" alt="Stilgar, interpretado por Javier Bardem" loading="lazy"><span class="character-card__shade"></span><span class="character-card__number">04 / FREMEN</span><span class="character-card__info"><strong>Stilgar</strong><small>Javier Bardem</small></span><span class="character-card__open" aria-hidden="true">↗</span></button></article>
-        <article class="character-card"><button class="character-card__trigger" type="button" data-dossier data-name="Barão Vladimir Harkonnen" data-role="Chefe da Casa Harkonnen" data-house="Casa Harkonnen" data-image="https://imgix.bustle.com/uploads/image/2022/2/21/1ddcbbc8-d868-4bcf-8f87-d605c02efd3a-baron-harkonnen.jpeg?auto=format%2Ccompress&dpr=2&fit=max&h=671&q=50&w=1000" data-description="Chefe da Casa Harkonnen, o Barão governa por meio de coerção, manipulação e violência. Sua rivalidade com os Atreides é um dos motores políticos centrais da saga."><img src="https://imgix.bustle.com/uploads/image/2022/2/21/1ddcbbc8-d868-4bcf-8f87-d605c02efd3a-baron-harkonnen.jpeg?auto=format%2Ccompress&dpr=2&fit=max&h=671&q=50&w=1000" alt="Barão Vladimir Harkonnen, interpretado por Stellan Skarsgård" loading="lazy"><span class="character-card__shade"></span><span class="character-card__number">05 / HARKONNEN</span><span class="character-card__info"><strong>Barão Harkonnen</strong><small>Stellan Skarsgård</small></span><span class="character-card__open" aria-hidden="true">↗</span></button></article>
-      </div>
-      <p class="section-footnote">Seleção de personagens das adaptações cinematográficas. Abra um dossiê para consultar o registro completo.</p>
-    </section>
-
-    <section class="houses section-shell" id="casas">
-      <div class="section-heading"><div><div class="section-kicker"><span>03</span> POLÍTICA E PODER</div><h2>As grandes <em>Casas</em></h2></div><p>O poder do Imperium é dividido entre linhagens, ordens e povos. Cada facção defende sua própria visão de futuro.</p></div>
-      <div class="house-grid">
-        <article class="house-card house-card--atreides"><div class="house-card__top"><span>CASA NOBRE</span><span class="house-card__index">I</span></div><div class="sigil sigil--atreides" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 10 18 34l32 12 32-12L50 10Z"/><path d="M18 34 50 90l32-56M50 46v44"/><path d="m31 54 19-8 19 8"/></svg></div><h3>Atreides</h3><p>Honra, liderança e lealdade. Originária de Caladan, a Casa Atreides assume a administração de Arrakis antes de ser alvo de uma conspiração imperial.</p><span class="house-card__motto">“Aqui estou. Aqui permaneço.”</span></article>
-        <article class="house-card house-card--harkonnen"><div class="house-card__top"><span>CASA NOBRE</span><span class="house-card__index">II</span></div><div class="sigil sigil--harkonnen" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="31"/><path d="M50 7v21M50 72v21M7 50h21M72 50h21M20 20l15 15M65 65l15 15M80 20 65 35M35 65 20 80"/><circle cx="50" cy="50" r="9"/></svg></div><h3>Harkonnen</h3><p>Uma linhagem marcada por brutalidade, controle industrial e ambição. Seu domínio sobre Arrakis foi construído pela exploração da especiaria.</p><span class="house-card__motto">Giedi Prime · Poder pelo medo</span></article>
-        <article class="house-card house-card--corrino"><div class="house-card__top"><span>CASA IMPERIAL</span><span class="house-card__index">III</span></div><div class="sigil sigil--corrino" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 9 82 28v43L50 91 18 71V28L50 9Z"/><path d="M50 25 61 42l-11 8-11-8 11-17ZM29 68h42M36 57l14-7 14 7-14 16-14-16Z"/></svg></div><h3>Corrino</h3><p>A dinastia imperial que governa o universo conhecido antes da ascensão de Paul. Seu poder depende do equilíbrio entre as Grandes Casas.</p><span class="house-card__motto">Salusa Secundus · Trono Imperial</span></article>
-        <article class="house-card house-card--bene"><div class="house-card__top"><span>ORDEM</span><span class="house-card__index">IV</span></div><div class="sigil sigil--bene" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 12c-18 12-23 27-13 42 5 8 11 13 13 24 2-11 8-16 13-24 10-15 5-30-13-42Z"/><path d="M24 75c13-8 25-8 26 3 1-11 13-11 26-3M50 17v53"/></svg></div><h3>Bene Gesserit</h3><p>Irmandade dedicada ao treinamento mental, à influência política e a um programa genético de longo prazo que atravessa gerações.</p><span class="house-card__motto">A Voz · A Missionaria Protectiva</span></article>
-        <article class="house-card house-card--fremen"><div class="house-card__top"><span>POVO DE ARRAKIS</span><span class="house-card__index">V</span></div><div class="sigil sigil--fremen" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M10 66c15-9 24-9 40 0s25 9 40 0M10 78c15-9 24-9 40 0s25 9 40 0"/><path d="M17 48c15-14 23-14 33-2 10-12 18-12 33 2M50 12v28M39 25l11 15 11-15"/></svg></div><h3>Fremen</h3><p>Povo nativo de Arrakis. Sua cultura nasceu da adaptação extrema ao deserto, da preservação da água e do sonho de transformar o planeta.</p><span class="house-card__motto">O deserto é nosso lar</span></article>
-        <article class="house-card house-card--guild"><div class="house-card__top"><span>GUILDA</span><span class="house-card__index">VI</span></div><div class="sigil sigil--guild" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="33"/><ellipse cx="50" cy="50" rx="13" ry="33"/><path d="M17 50h66M28 28c13 8 31 8 44 0M28 72c13-8 31-8 44 0"/></svg></div><h3>Guilda Espacial</h3><p>Monopólio da navegação interestelar. Seus navegadores dependem da Mélange para presciência e para traçar rotas seguras pelo espaço.</p><span class="house-card__motto">O caminho entre as estrelas</span></article>
-      </div>
-    </section>
-
-    <section class="atlas section-shell" id="atlas">
-      <div class="section-heading"><div><div class="section-kicker"><span>04</span> GEOGRAFIA PLANETÁRIA</div><h2>Atlas de <em>Arrakis</em></h2></div><p>Um mundo de extremos. A geografia define os limites da sobrevivência e o valor estratégico de cada região.</p></div>
-      <div class="atlas-layout">
-        <div class="atlas-map-wrap">
-          <img class="atlas-map" src="assets/arrakis-map.svg" alt="Mapa artístico e não cartográfico de Arrakis, com regiões desérticas, bacias e pontos de referência">
-          <button class="map-point map-point--north" type="button" data-atlas="O norte de Arrakis abriga regiões rochosas e áreas de atividade humana. A topografia oferece abrigo contra as grandes extensões abertas de areia." aria-label="Informações sobre o norte de Arrakis"><span></span><b>01</b></button>
-          <button class="map-point map-point--sietch" type="button" data-atlas="Os sietches são comunidades Fremen escondidas em formações rochosas. São centros de vida comunitária, treinamento e preservação da água." aria-label="Informações sobre os sietches Fremen"><span></span><b>02</b></button>
-          <button class="map-point map-point--basin" type="button" data-atlas="A bacia de Arrakeen concentra o centro político e administrativo do planeta. O controle desta região significa influência direta sobre a produção de especiaria." aria-label="Informações sobre a bacia de Arrakeen"><span></span><b>03</b></button>
-          <button class="map-point map-point--south" type="button" data-atlas="O sul profundo é associado às comunidades Fremen mais tradicionais e a vastas áreas de deserto aberto, difíceis de atravessar para quem não conhece os caminhos." aria-label="Informações sobre o sul profundo"><span></span><b>04</b></button>
-          <div class="atlas-map__stamp">AR<br>RAKIS</div>
-        </div>
-        <aside class="atlas-info"><span class="atlas-info__index">FIELD NOTES / 04</span><p class="section-label">REGISTRO DE CAMPO</p><h3 id="atlas-title">Um planeta<br><em>de extremos.</em></h3><p id="atlas-description">Selecione um marcador no mapa para consultar informações sobre regiões e pontos importantes de Arrakis.</p><div class="atlas-facts"><div><span>RECURSO VITAL</span><strong>Mélange</strong></div><div><span>POVO NATIVO</span><strong>Fremen</strong></div><div><span>AMEAÇA NATURAL</span><strong>Shai-Hulud</strong></div></div><p class="section-footnote">Representação artística inspirada no universo ficcional. Não é um mapa canônico nem está em escala.</p></aside>
-      </div>
-    </section>
-
-    <section class="timeline-section section-shell" id="cronologia">
-      <div class="section-heading"><div><div class="section-kicker"><span>05</span> REGISTROS HISTÓRICOS</div><h2>O tempo do <em>Imperium</em></h2></div><p>Uma linha de referência para compreender os eventos que alteraram o rumo da humanidade.</p></div>
-      <div class="timeline">
-        <article class="timeline-event"><span class="timeline-event__date">201–108 BG</span><div><span class="timeline-event__tag">ANTES DA GUILDA</span><h3>Jihad Butleriana</h3><p>A humanidade se rebela contra as máquinas pensantes. A proibição de inteligências artificiais transforma a organização social e tecnológica do universo.</p></div></article>
-        <article class="timeline-event"><span class="timeline-event__date">0 AG</span><div><span class="timeline-event__tag">NOVA ERA</span><h3>Fundação da Guilda Espacial</h3><p>O calendário imperial passa a usar a fundação da Guilda como marco, consolidando o transporte interestelar como eixo da civilização.</p></div></article>
-        <article class="timeline-event"><span class="timeline-event__date">10.191 AG</span><div><span class="timeline-event__tag">DUNA</span><h3>A Casa Atreides chega a Arrakis</h3><p>O Duque Leto recebe o feudo de Arrakis. A mudança de poder é, na realidade, uma armadilha preparada pelo Imperador e pelos Harkonnen.</p></div></article>
-        <article class="timeline-event"><span class="timeline-event__date">10.193 AG</span><div><span class="timeline-event__tag">ASCENSÃO</span><h3>Paul assume o trono</h3><p>Paul se alia aos Fremen, derrota seus inimigos e assume o trono imperial. A vitória desencadeia uma jihad que se espalha pelo universo.</p></div></article>
-        <article class="timeline-event"><span class="timeline-event__date">MILÊNIOS DEPOIS</span><div><span class="timeline-event__tag">O DEUS IMPERADOR</span><h3>O Caminho Dourado</h3><p>Leto II conduz a humanidade por um reinado extraordinariamente longo, buscando evitar sua extinção por meio de um futuro controlado.</p></div></article>
-        <article class="timeline-event"><span class="timeline-event__date">APÓS O REINADO</span><div><span class="timeline-event__tag">A DISPERSÃO</span><h3>A humanidade se espalha</h3><p>A morte de Leto II desencadeia a Dispersão, levando populações humanas a regiões desconhecidas do universo e mudando o equilíbrio de poder.</p></div></article>
-      </div>
-      <p class="section-footnote">Datas e intervalos seguem referências gerais da cronologia literária. Algumas adaptações condensam ou alteram acontecimentos.</p>
-    </section>
-
-    <section class="lineage section-shell" id="linhagens">
-      <div class="section-heading"><div><div class="section-kicker"><span>06</span> SANGUE E LEGADO</div><h2>Linhas de <em>sucessão</em></h2></div><p>Casamentos, heranças e descendência são ferramentas políticas tão poderosas quanto exércitos.</p></div>
-      <div class="lineage-board">
-        <div class="lineage-row lineage-row--origin">
-          <article class="lineage-node lineage-node--harkonnen"><span>CASA HARKONNEN</span><strong>Barão Vladimir</strong><small>Patriarca</small></article>
-          <article class="lineage-node lineage-node--atreides"><span>CASA ATREIDES</span><strong>Duque Leto</strong><small>Duque de Caladan</small></article>
-          <article class="lineage-node lineage-node--bene"><span>BENE GESSERIT</span><strong>Lady Jessica</strong><small>Filha do Barão · Concubina de Leto</small></article>
-        </div>
-        <div class="lineage-connector"><span>JESSICA + LETO</span></div>
-        <div class="lineage-row lineage-row--middle">
-          <article class="lineage-node lineage-node--atreides"><span>HERDEIRO</span><strong>Paul Atreides</strong><small>Muad'Dib · Imperador</small></article>
-          <article class="lineage-node lineage-node--atreides"><span>DESCENDÊNCIA</span><strong>Alia Atreides</strong><small>Irmã de Paul</small></article>
-        </div>
-        <div class="lineage-connector"><span>PAUL + CHANI</span></div>
-        <div class="lineage-row lineage-row--heirs">
-          <article class="lineage-node lineage-node--fremen"><span>GERAÇÃO SEGUINTE</span><strong>Leto II</strong><small>O Deus Imperador</small></article>
-          <article class="lineage-node lineage-node--fremen"><span>GERAÇÃO SEGUINTE</span><strong>Ghanima</strong><small>Irmã gêmea de Leto II</small></article>
-        </div>
-        <p class="lineage-note">Esquema simplificado de relações familiares da saga original. Não representa todas as ramificações ou casamentos políticos do universo.</p>
-      </div>
-    </section>
-
-    <section class="codex section-shell" id="codex">
-      <div class="section-heading"><div><div class="section-kicker"><span>07</span> BIBLIOTECA DO IMPERIUM</div><h2>Codex <em>Imperial</em></h2></div><p>Pesquise conceitos, organizações e lugares. Conhecimento é poder; no Imperium, informação também é sobrevivência.</p></div>
-      <div class="codex-tools">
-        <label class="search-field"><span class="sr-only">Buscar no Codex Imperial</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="codex-search" type="search" placeholder="Buscar termo, facção ou região..." autocomplete="off"></label>
-        <div class="codex-filters" role="group" aria-label="Filtrar entradas do Codex"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todos</button><button class="filter-button" type="button" data-filter="term" aria-pressed="false">Conceitos</button><button class="filter-button" type="button" data-filter="faction" aria-pressed="false">Facções</button><button class="filter-button" type="button" data-filter="place" aria-pressed="false">Lugares</button></div>
-      </div>
-      <p class="codex-count" id="codex-count" aria-live="polite">12 registros disponíveis</p>
-      <div class="codex-grid" id="codex-grid">
-        <article class="codex-entry" data-category="place" data-search="arrakis duna planeta deserto especiaria"><span>LOCALIZAÇÃO / 001</span><h3>Arrakis</h3><p>Planeta desértico também conhecido como Duna, única fonte natural conhecida de Mélange.</p></article>
-        <article class="codex-entry" data-category="term" data-search="melange especiaria spice presciencia vida"><span>SUBSTÂNCIA / 002</span><h3>Mélange</h3><p>A especiaria prolonga a vida, amplia a consciência e é indispensável à navegação da Guilda.</p></article>
-        <article class="codex-entry" data-category="term" data-search="shai hulud verme areia minhoca gigante"><span>FAUNA / 003</span><h3>Shai-Hulud</h3><p>Nome reverenciado pelos Fremen para os gigantescos vermes da areia que atravessam o deserto.</p></article>
-        <article class="codex-entry" data-category="term" data-search="mentat computador humano logica calculo"><span>DISCIPLINA / 004</span><h3>Mentat</h3><p>Indivíduo treinado para desenvolver capacidades excepcionais de lógica, memória e análise.</p></article>
-        <article class="codex-entry" data-category="term" data-search="kwisatz haderach bene gesserit programa genetico"><span>PROFECIA / 005</span><h3>Kwisatz Haderach</h3><p>Figura prevista pelo programa genético das Bene Gesserit, capaz de acessar memórias ancestrais.</p></article>
-        <article class="codex-entry" data-category="term" data-search="muad dib paul atreides nome fremen rato deserto"><span>IDENTIDADE / 006</span><h3>Muad'Dib</h3><p>Nome Fremen adotado por Paul Atreides, referência ao rato-do-deserto e à capacidade de sobreviver.</p></article>
-        <article class="codex-entry" data-category="faction" data-search="bene gesserit irmandade ordem feminina voz"><span>ORDEM / 007</span><h3>Bene Gesserit</h3><p>Irmandade que combina treinamento físico e mental, influência política e planejamento genético.</p></article>
-        <article class="codex-entry" data-category="faction" data-search="fremen povo nativo arrakis fremen sietch"><span>POVO / 008</span><h3>Fremen</h3><p>Habitantes nativos de Arrakis, conhecidos por sua disciplina, resistência e cultura de preservação da água.</p></article>
-        <article class="codex-entry" data-category="faction" data-search="guilda espacial navegadores viagens espaciais"><span>ORGANIZAÇÃO / 009</span><h3>Guilda Espacial</h3><p>Instituição que monopoliza o transporte interestelar e depende da especiaria para orientar seus navegadores.</p></article>
-        <article class="codex-entry" data-category="term" data-search="gom jabbar teste humanidade bene gesserit agonia"><span>ARTEFATO / 010</span><h3>Gom Jabbar</h3><p>Agulha envenenada usada em um teste da Bene Gesserit que avalia controle e consciência diante da dor.</p></article>
-        <article class="codex-entry" data-category="place" data-search="caladan planeta casa atreides oceano agua"><span>LOCALIZAÇÃO / 011</span><h3>Caladan</h3><p>Planeta natal da Casa Atreides, marcado por oceanos, clima úmido e abundância de água.</p></article>
-        <article class="codex-entry" data-category="place" data-search="giedi prime planeta harkonnen industrial"><span>LOCALIZAÇÃO / 012</span><h3>Giedi Prime</h3><p>Mundo industrial e austero associado à Casa Harkonnen e à sua estrutura de poder.</p></article>
-      </div>
-      <p class="codex-empty" id="codex-empty" hidden>Nenhum registro encontrado. Tente outro termo de busca.</p>
-    </section>
-
-    <section class="productions section-shell" id="producoes">
-      <div class="section-heading"><div><div class="section-kicker"><span>08</span> ADAPTAÇÕES</div><h2>A saga nas <em>telas</em></h2></div><p>Uma jornada que atravessou décadas, linguagens e diferentes interpretações visuais.</p></div>
-      <div class="production-list">
-        <article class="production-item"><span class="production-year">1984</span><div><h3>Duna</h3><p>Longa-metragem dirigido por David Lynch, primeira grande adaptação cinematográfica do romance.</p></div><span class="production-type">FILME</span></article>
-        <article class="production-item"><span class="production-year">2000</span><div><h3>Duna</h3><p>Minissérie televisiva que adapta o primeiro romance de Frank Herbert.</p></div><span class="production-type">MINISSÉRIE</span></article>
-        <article class="production-item"><span class="production-year">2003</span><div><h3>Os Filhos de Duna</h3><p>Minissérie que adapta os romances O Messias de Duna e Os Filhos de Duna.</p></div><span class="production-type">MINISSÉRIE</span></article>
-        <article class="production-item"><span class="production-year">2021</span><div><h3>Duna: Parte Um</h3><p>Primeira parte da adaptação de Denis Villeneuve para o cinema contemporâneo.</p></div><span class="production-type">FILME</span></article>
-        <article class="production-item"><span class="production-year">2024</span><div><h3>Duna: Parte Dois</h3><p>Continua a jornada de Paul e sua aproximação dos Fremen, culminando na disputa pelo trono.</p></div><span class="production-type">FILME</span></article>
-        <article class="production-item production-item--current"><span class="production-year">2026</span><div><h3>Duna: Parte Três</h3><p>O capítulo final da trilogia de Denis Villeneuve, inspirado em O Messias de Duna. Em cartaz.</p><a href="https://www.dunemovie.com/" target="_blank" rel="noopener noreferrer" class="text-link">Site oficial do filme <span aria-hidden="true">↗</span></a></div><span class="production-type">EM CARTAZ</span></article>
-      </div>
-    </section>
-
-    <section class="gallery section-shell" id="galeria">
-      <div class="section-heading"><div><div class="section-kicker"><span>09</span> REGISTRO VISUAL</div><h2>Imagens do <em>deserto</em></h2></div><p>Fragmentos visuais das paisagens e personagens que dão forma à saga. Selecione uma imagem para ampliar.</p></div>
-      <div class="gallery-grid">
-        <button class="gallery-item gallery-item--wide" type="button" data-lightbox data-src="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg" data-alt="Duas figuras atravessam dunas extensas de Arrakis"><img src="https://ourculturemag.com/wp-content/uploads/2022/01/Dune-14-scaled.jpg" alt="Duas figuras atravessam dunas extensas de Arrakis" loading="lazy"><span>01 / AS DUNAS DE ARRAKIS</span><i aria-hidden="true">↗</i></button>
-        <button class="gallery-item" type="button" data-lightbox data-src="https://hips.hearstapps.com/hmg-prod/images/timothee-chalamet-as-paul-atreides-dune-part-2-65d38d5314f26.jpg?crop=0.496xw%3A0.941xh%3B0.225xw%2C0.0382xh&resize=1200%3A%2A" data-alt="Paul Atreides em traje do deserto"><img src="https://hips.hearstapps.com/hmg-prod/images/timothee-chalamet-as-paul-atreides-dune-part-2-65d38d5314f26.jpg?crop=0.496xw%3A0.941xh%3B0.225xw%2C0.0382xh&resize=1200%3A%2A" alt="Paul Atreides em traje do deserto" loading="lazy"><span>02 / MUAD'DIB</span><i aria-hidden="true">↗</i></button>
-        <button class="gallery-item" type="button" data-lightbox data-src="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg" data-alt="Chani em armadura Fremen"><img src="https://www.salon.com/app/uploads/2024/03/dune_part_2_still_07-1536x1024.jpg" alt="Chani em armadura Fremen" loading="lazy"><span>03 / POVO FREMEN</span><i aria-hidden="true">↗</i></button>
-        <button class="gallery-item" type="button" data-lightbox data-src="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter" data-alt="Lady Jessica em traje cerimonial"><img src="https://hips.hearstapps.com/hmg-prod/images/rebecca-ferguson-dune-part-two-64535198b3624.jpg?crop=1xw%3A1xh%3Bcenter" alt="Lady Jessica em traje cerimonial" loading="lazy"><span>04 / BENE GESSERIT</span><i aria-hidden="true">↗</i></button>
-        <button class="gallery-item" type="button" data-lightbox data-src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg" data-alt="Stilgar, líder Fremen, em traje do deserto"><img src="https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/385/01hwqzncy1358beztdtm.jpg" alt="Stilgar, líder Fremen, em traje do deserto" loading="lazy"><span>05 / STILGAR</span><i aria-hidden="true">↗</i></button>
-      </div>
-    </section>
-
-    <section class="sources section-shell" id="fontes">
-      <div class="sources__inner"><div><div class="section-kicker"><span>10</span> REGISTRO DE ORIGEM</div><h2>Conhecimento exige<br><em>fontes confiáveis.</em></h2></div>
-        <div class="sources__links">
-          <a href="https://www.dunemovie.com/" target="_blank" rel="noopener noreferrer">Duna: Parte Três · Site oficial <span>↗</span></a>
-          <a href="https://www.legendary.com/film/dune-part-two/" target="_blank" rel="noopener noreferrer">Legendary Pictures · Duna: Parte Dois <span>↗</span></a>
-          <a href="https://www.britannica.com/topic/Dune-novel-by-Herbert" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica · Duna <span>↗</span></a>
-          <a href="https://www.theguardian.com/books/2015/aug/27/dune-frank-herbert-50-years" target="_blank" rel="noopener noreferrer">The Guardian · 50 anos de Duna <span>↗</span></a>
-        </div>
-      </div>
-      <div class="image-credits"><strong>Créditos visuais:</strong> imagens de divulgação e stills de filmes são exibidas por links externos de publicações e distribuidores. Os direitos permanecem com seus titulares: <a href="https://ourculturemag.com/2022/01/10/15-of-the-best-stills-from-dune-2021/" target="_blank" rel="noopener noreferrer">Our Culture</a>, <a href="https://www.salon.com/2024/03/09/dune-zendaya-chani-savior/" target="_blank" rel="noopener noreferrer">Salon</a>, <a href="https://www.digitalspy.com/movies/a60095149/rebecca-ferguson-chris-pratt-mercy/" target="_blank" rel="noopener noreferrer">Digital Spy</a>, <a href="https://winteriscoming.net/posts/dune-director-is-happy-that-stilgar-javier-bardem-became-the-movie-s-comedy-mvp-01hwqy57f8ed" target="_blank" rel="noopener noreferrer">Winter Is Coming</a> e <a href="https://www.inverse.com/entertainment/abolish-the-fat-villain-trope" target="_blank" rel="noopener noreferrer">Inverse</a>. Os links podem ser alterados pelos respectivos sites.</div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <a class="brand brand--footer" href="#inicio"><img src="assets/duna-mark.svg" alt="" width="34" height="34"><span class="brand__word">DUNA</span></a>
-    <p>Um arquivo independente dedicado ao universo criado por Frank Herbert.</p>
-    <div class="footer-bottom"><span>PROJETO DE FÃ · SEM VÍNCULO OFICIAL COM OS DETENTORES DA FRANQUIA</span><a href="#topo">VOLTAR AO TOPO ↑</a></div>
-    <p class="footer-signature">O deserto não esquece.</p>
-  </footer>
-
-  <dialog class="detail-dialog" id="dossier-dialog" aria-labelledby="dossier-title">
-    <form method="dialog"><button class="dialog-close" aria-label="Fechar dossiê">×</button></form>
-    <div class="detail-dialog__image"><img id="dossier-image" src="" alt=""></div>
-    <div class="detail-dialog__content"><p class="section-label" id="dossier-house"></p><span class="detail-dialog__role" id="dossier-role"></span><h2 id="dossier-title"></h2><p id="dossier-description"></p><span class="detail-dialog__watermark">IMPERIAL ARCHIVE</span></div>
-  </dialog>
-  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Visualizador de imagem">
-    <form method="dialog"><button class="dialog-close dialog-close--lightbox" aria-label="Fechar imagem ampliada">×</button></form>
-    <img id="lightbox-image" src="" alt=""><p id="lightbox-caption"></p>
-  </dialog>
+    </dialog>
+    <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Visualizador de imagem">
+        <form method="dialog"><button class="dialog-close dialog-close--lightbox"
+                aria-label="Fechar imagem ampliada">×</button></form>
+        <img id="lightbox-image" src="" alt="">
+        <p id="lightbox-caption"></p>
+    </dialog>
 </body>
+
 </html>
